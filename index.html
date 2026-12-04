@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>Gmail Private Viewer</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <section id="loginView" class="panel login">
+      <div class="logo">✉</div><h1>Gmail Private</h1><p class="muted">Khu vực riêng tư</p>
+      <form id="loginForm">
+        <label>Tài khoản<input name="username" autocomplete="username" required></label>
+        <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Đăng nhập</button><p id="loginError" class="error"></p>
+      </form>
+    </section>
+    <section id="mailView" hidden>
+      <header class="topbar"><div><h1>Gmail Private</h1><p id="status" class="muted">Đang tải...</p></div><button id="logout" class="secondary">Đăng xuất</button></header>
+      <div id="connectBox" class="panel connect" hidden>
+        <h2>Liên kết Gmail</h2><p>Liên kết tài khoản Google của bạn một lần. Website chỉ xin quyền đọc email.</p>
+        <a class="button" href="/auth/google">Liên kết Gmail bằng Google</a>
+      </div>
+      <section id="inbox" class="panel">
+        <div class="tools"><input id="search" placeholder="Tìm người gửi, tiêu đề hoặc nội dung..."><button id="refresh" class="secondary">Đồng bộ</button></div>
+        <div id="messageList"></div>
+        <p id="empty" class="muted">Chưa có email.</p>
+      </section>
+      <section id="reader" class="panel" hidden>
+        <button id="back" class="secondary">← Quay lại</button><h2 id="subject"></h2>
+        <p id="from" class="muted"></p><p id="date" class="muted"></p><hr>
+        <pre id="bodyText"></pre><div id="bodyHtml" class="emailHtml"></div>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body></html>
